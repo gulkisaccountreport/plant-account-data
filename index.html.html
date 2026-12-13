@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plant Account Data</title>
+<style>body{font:16px system-ui,Segoe UI,Arial,sans-serif;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#e8e4de;color:#2b2724}.b{text-align:center;padding:24px;max-width:460px}</style></head>
+<body><div class="b" id="m">Opening Plant Account Data…</div>
+<script>
+var API="https://script.google.com/macros/s/AKfycbxl2ajIEdyk2ggGCq6A0wh7ZSJnGdEgkXMLnE-J6EVDtquI9QGsrm6WxIFZBO5LXA7Q/exec";
+function go(h){h=h.replace(/<head>/i,"<head><script>window.__API="+JSON.stringify(API)+";<\/script>");document.open();document.write(h);document.close();}
+var c=null;try{c=localStorage.getItem("pad_app_html")}catch(e){}
+fetch(API+"?page=app&t="+Date.now(),{credentials:"omit",cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("server answered "+r.status);return r.text()}).then(function(h){if(h.indexOf("apiUpdApply")<0)throw new Error("unexpected answer from the server");try{localStorage.setItem("pad_app_html",h)}catch(e){}go(h)}).catch(function(e){if(c){go(c)}else{document.getElementById("m").textContent="Could not open the app ("+e.message+"). Check the internet connection and open this file again."}});
+</script></body></html>
